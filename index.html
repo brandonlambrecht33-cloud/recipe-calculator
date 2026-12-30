@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recipe Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Print Styles -->
+  <style>
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      .ingredient-row button,
+      .ingredient-row select {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="recipe-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+
+      <div class="section">
+        <h3>Recipe Title</h3>
+        <input id="recipe-title" type="text" placeholder="Chocolate Chip Cookies" />
+      </div>
+
+      <div class="section">
+        <h3>Ingredients</h3>
+        <div id="ingredients"></div>
+        <button id="add-ingredient">+ Add Ingredient</button>
+      </div>
+
+      <div class="section">
+        <h3>Scaling</h3>
+        <input id="scale-value" type="text" step="0.1" placeholder="2 or 1 1/2" />
+        <select id="scale-type">
+          <option value="multiply">Multiply</option>
+          <option value="divide">Divide</option>
+        </select>
+      </div>
+
+      <button id="calculate">Calculate</button>
+
+      <div class="section">
+        <h3>Results</h3>
+        <div id="results"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+      <div class="section">
+        <h3>Recipe Instructions</h3>
+        <textarea id="recipe-instructions" placeholder="Write your cooking steps here..."></textarea>
+      </div>
+
+      <button id="print-recipe">Print Recipe</button>
+
+    </div>
+
+  </div>
+
+  <div id="print-area"></div>
+
+  <script src="scripts/app.js"></script>
+  <script src="scripts/calculator.js"></script>
+
+</body>
+</html>
